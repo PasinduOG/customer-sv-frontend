@@ -1,0 +1,143 @@
+<div>
+    <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+        <div class="col-span-2 sm:col-span-1">
+            <label for="id" class="block mb-2.5 text-sm font-medium text-heading">ID</label>
+            <input type="text" name="id" id="id" [(ngModel)]="customer.id"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="Customer ID">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+            <label for="title" class="block mb-2.5 text-sm font-medium text-heading">Title</label>
+            <select id="title" name="title" [(ngModel)]="customer.title"
+                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs">
+                <option value="">Select title</option>
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
+                <option value="Miss">Miss</option>
+                <option value="Ms">Ms</option>
+            </select>
+        </div>
+        <div class="col-span-2">
+            <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+            <input type="text" name="name" id="name" [(ngModel)]="customer.name"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="Customer name">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+            <label for="dob" class="block mb-2.5 text-sm font-medium text-heading">Date of Birth</label>
+            <input type="date" name="dob" id="dob" [(ngModel)]="customer.dob"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+            <label for="salary" class="block mb-2.5 text-sm font-medium text-heading">Salary</label>
+            <input type="number" name="salary" id="salary" [(ngModel)]="customer.salary"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="0.00">
+        </div>
+        <div class="col-span-2">
+            <label for="address" class="block mb-2.5 text-sm font-medium text-heading">Address</label>
+            <input type="text" name="address" id="address" [(ngModel)]="customer.address"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="Street address">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+            <label for="city" class="block mb-2.5 text-sm font-medium text-heading">City</label>
+            <input type="text" name="city" id="city" [(ngModel)]="customer.city"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="City">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+            <label for="province" class="block mb-2.5 text-sm font-medium text-heading">Province</label>
+            <input type="text" name="province" id="province" [(ngModel)]="customer.province"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="Province">
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+            <label for="postalCode" class="block mb-2.5 text-sm font-medium text-heading">Postal Code</label>
+            <input type="text" name="postalCode" id="postalCode" [(ngModel)]="customer.postalCode"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                placeholder="Postal code">
+        </div>
+        <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
+        <button (click)="addCustomer()"
+            class="inline-flex items-center  text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+            <svg class="w-4 h-4 me-1.5 -ms-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 12h14m-7 7V5" />
+            </svg>
+            Add new customer
+        </button>
+        <button type="button" (click)="updateCustomer()"
+            class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Update Customer</button>
+    </div>
+    </div>
+</div>
+
+<div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+    <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default">
+            <tr>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    ID
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Title
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Name
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    DOB
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Salary
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Address
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    City
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Province
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Postal Code
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Actions
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (customer of customerList; track customer.id) {
+            <tr class="bg-neutral-primary border-b border-default">
+                <td class="px-6 py-4">{{customer.id}}</td>
+                <td class="px-6 py-4">{{customer.title}}</td>
+                <td class="px-6 py-4">{{customer.name}}</td>
+                <td class="px-6 py-4">{{customer.dob}}</td>
+                <td class="px-6 py-4">{{customer.salary}}</td>
+                <td class="px-6 py-4">{{customer.address}}</td>
+                <td class="px-6 py-4">{{customer.city}}</td>
+                <td class="px-6 py-4">{{customer.province}}</td>
+                <td class="px-6 py-4">{{customer.postalCode}}</td>
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-2">
+                        <button type="button" (click)="getCustomerById(customer.id)"
+                            class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-base text-xs px-3 py-1.5 focus:outline-none">
+                            Update
+                        </button>
+                        <button type="button" (click)="deleteCustomer(customer.id)"
+                            class="text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-300 font-medium rounded-base text-xs px-3 py-1.5 focus:outline-none">
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            }@empty {
+            <p>No Customer found!</p>
+            }
+        </tbody>
+    </table>
+</div>
